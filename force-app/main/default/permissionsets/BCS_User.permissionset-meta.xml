@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>BCS User</label>
+    <hasActivationRequired>false</hasActivationRequired>
+
+    <!-- Apex Classes -->
+    <classAccesses>
+        <apexClass>BCS_Controller</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>BCS_OpenAIService</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>BCS_AllTests</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>BusinessCardDTO</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+
+    <!-- Custom Metadata Object -->
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>true</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>true</modifyAllRecords>
+        <object>BCS_Config__mdt</object>
+        <viewAllRecords>true</viewAllRecords>
+    </objectPermissions>
+
+    <!-- BCS_Config__mdt Field Permissions -->
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BCS_Config__mdt.Contact_Email__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BCS_Config__mdt.Contact_Phone__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BCS_Config__mdt.Contact_Website__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BCS_Config__mdt.Model__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BCS_Config__mdt.Named_Credential__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>BCS_Config__mdt.Timeout__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+
+    <!-- Tab Visibility -->
+    <tabSettings>
+        <tab>BCS_Setup_Guide</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Scan_2_CRM_ai</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>Setup_Guide</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+
+    <!-- Application Visibility -->
+    <applicationVisibilities>
+        <application>Scan_2_CRM_ai</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+</PermissionSet>

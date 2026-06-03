@@ -1,0 +1,14 @@
+.wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+}
+
+.img {
+  max-width: 100%;
+  max-height: 70vh;  /* prevents breaking the modal */
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}

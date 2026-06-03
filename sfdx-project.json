@@ -1,0 +1,58 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true,
+      "package": "Scan 2 CRM AI",
+      "versionName": "Initial Version",
+      "versionNumber": "1.0.0.0"
+    },
+    {
+      "versionName": "ver 0.1",
+      "versionNumber": "0.2.0.NEXT",
+      "ancestorVersion": "0.1.0",
+      "path": "force-app",
+      "default": false,
+      "package": "Scan2CRMAI",
+      "versionDescription": ""
+    },
+    {
+      "versionName": "ver 0.1",
+      "versionNumber": "0.2.0.NEXT",
+      "ancestorVersion": "0.1.0",
+      "path": "force-app",
+      "default": false,
+      "package": "SCAN2CARDAI",
+      "versionDescription": ""
+    },
+    {
+      "versionName": "Packaged Version",
+      "versionNumber": "6.0.0.NEXT",
+      "ancestorVersion": "5.0.0",
+      "path": "force-app",
+      "default": false,
+      "package": "Scan 2 CRM",
+      "versionDescription": ""
+    }
+  ],
+  "name": "Creatique Dev hub",
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "65.0",
+  "packageAliases": {
+    "Scan2CRMAI": "0HoJ3000000CaWCKA0",
+    "Scan2CRMAI@0.1.0-1": "04tJ3000000kavxIAA",
+    "Scan2CRMAI@0.1.0-2": "04tJ3000000kaw2IAA",
+    "SCAN2CARDAI": "0HoJ3000000CaWHKA0",
+    "SCAN2CARDAI@0.1.0-1": "04tJ3000000kaw7IAA",
+    "SCAN2CARDAI@0.1.0-2": "04tJ3000000kawCIAQ",
+    "Scan 2 CRM": "0HoJ3000000CaWMKA0",
+    "Scan 2 CRM@0.1.0-1": "04tJ3000000kawMIAQ",
+    "Scan 2 CRM@1.0.0-1": "04tJ3000000kawRIAQ",
+    "Scan 2 CRM@2.0.0-1": "04tJ3000000kawWIAQ",
+    "Scan 2 CRM@3.0.0-1": "04tJ3000000kawbIAA",
+    "Scan 2 CRM@4.0.0-1": "04tJ3000000kawgIAA",
+    "Scan 2 CRM@5.0.0-1": "04tJ3000000kawlIAA",
+    "Scan 2 CRM@6.0.0-1": "04tJ3000000kawqIAA"
+  }
+}

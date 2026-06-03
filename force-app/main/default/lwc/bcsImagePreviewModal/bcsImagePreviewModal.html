@@ -1,0 +1,21 @@
+<template>
+  <lightning-modal-header label={header}></lightning-modal-header>
+
+  <lightning-modal-body>
+    <div class="wrap">
+      <template if:true={imageUrl}>
+        <img src={imageUrl} alt="Preview" class="img" />
+      </template>
+
+      <template if:false={imageUrl}>
+        <div class="slds-text-color_error slds-p-around_medium">
+          Image not available for preview.
+        </div>
+      </template>
+    </div>
+  </lightning-modal-body>
+
+  <lightning-modal-footer>
+    <lightning-button label="Close" onclick={handleClose}></lightning-button>
+  </lightning-modal-footer>
+</template>

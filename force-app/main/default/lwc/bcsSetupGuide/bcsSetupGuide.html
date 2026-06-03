@@ -1,0 +1,217 @@
+<template>
+
+  <!-- ── Hero Banner ─────────────────────────────────── -->
+  <div class="hero">
+    <div class="hero-inner">
+      <img src={logoUrl} alt="Scan 2 CRM AI" class="hero-logo" />
+      <div class="hero-text">
+        <div class="hero-title">Scan 2 CRM AI</div>
+        <div class="hero-subtitle">AI-Powered Business Card Scanner &nbsp;·&nbsp; Post-Installation Setup Guide</div>
+      </div>
+    </div>
+    <div class="hero-pill">Setup Guide</div>
+    <!-- decorative circles -->
+    <div class="hero-circle hero-circle-1"></div>
+    <div class="hero-circle hero-circle-2"></div>
+  </div>
+
+  <!-- ── Intro strip ─────────────────────────────────── -->
+  <div class="intro-strip">
+    <lightning-icon icon-name="utility:info" size="x-small" class="intro-icon"></lightning-icon>
+    <span>
+      Complete the steps below after installing the package. Each step takes under 2 minutes.
+      Users will not be able to scan cards until <strong>Steps 2 and 3</strong> are done. Steps 4 and 5 are optional.
+    </span>
+  </div>
+
+  <!-- ── Steps ───────────────────────────────────────── -->
+  <div class="steps-wrap">
+    <div class="steps-grid">
+
+      <!-- Step 1 -->
+      <div class="card">
+        <div class="card-header hdr-blue">
+          <div class="step-badge badge-blue">1</div>
+          <lightning-icon icon-name="utility:key" size="small" alternative-text="API Key" class="hdr-icon"></lightning-icon>
+          <span class="card-title">Get Your OpenAI API Key</span>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            You need an active OpenAI account with API access. Each subscriber uses their own key and billing.
+          </p>
+          <ol class="inst-list">
+            <li>Visit <strong>platform.openai.com</strong> and sign in (or create an account)</li>
+            <li>Open <strong>Dashboard → API Keys</strong></li>
+            <li>Click <strong>+ Create new secret key</strong> and give it a name</li>
+            <li>Copy the key — it starts with <code>sk-proj-...</code></li>
+            <li>Ensure your account has billing credits or an active plan</li>
+          </ol>
+          <div class="callout callout-info">
+            <lightning-icon icon-name="utility:lock" size="x-small"></lightning-icon>
+            <span>Store your key securely — you will paste it into Salesforce in Step 2.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="card">
+        <div class="card-header hdr-green">
+          <div class="step-badge badge-green">2</div>
+          <lightning-icon icon-name="utility:shield" size="small" alternative-text="Credential" class="hdr-icon"></lightning-icon>
+          <span class="card-title">Configure External Credential</span>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            The app installs an External Credential placeholder. You need to enter your OpenAI API key into it.
+          </p>
+          <ol class="inst-list">
+            <li>Go to <strong>Setup</strong> (gear icon, top-right)</li>
+            <li>Search for and open <strong>Named Credentials</strong></li>
+            <li>Click the <strong>External Credentials</strong> tab</li>
+            <li>Click <strong>OpenAI EC</strong> to open it</li>
+            <li>Under <strong>Principals</strong>, click <strong>Edit</strong> next to <em>OpenAI_Principal</em></li>
+            <li>In the <strong>Authorization</strong> field, replace the placeholder with: <code>Bearer sk-proj-YOUR_KEY</code></li>
+            <li>Click <strong>Save</strong></li>
+          </ol>
+          <div class="callout callout-warning">
+            <lightning-icon icon-name="utility:warning" size="x-small"></lightning-icon>
+            <span>The word <strong>Bearer</strong> followed by a single space is required before your key.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="card">
+        <div class="card-header hdr-amber">
+          <div class="step-badge badge-amber">3</div>
+          <lightning-icon icon-name="utility:people" size="small" alternative-text="Users" class="hdr-icon"></lightning-icon>
+          <span class="card-title">Grant Access &amp; Assign Users</span>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            Two sub-steps required. <strong>BCS User</strong> is the permission set deployed with the app — assign it
+            to every user who needs access. AI callout access must also be granted separately via a permission set or
+            profile that is mapped to the External Credential principal.
+          </p>
+
+          <p class="sub-heading">3a &nbsp;—&nbsp; Grant AI Callout Access (via a Permission Set or Profile)</p>
+          <p class="sub-desc">
+            The <strong>BCS User</strong> permission set does not include External Credential access. Create a new
+            permission set (or use an existing profile) and map it to the credential principal.
+          </p>
+          <ol class="inst-list">
+            <li>Go to <strong>Setup → Permission Sets → New</strong></li>
+            <li>Give it a name (e.g. <em>BCS Callout Access</em>) and click <strong>Save</strong></li>
+            <li>Now go to <strong>Setup</strong> → search <strong>Named Credentials</strong></li>
+            <li>Click the <strong>External Credentials</strong> tab → click <strong>OpenAI EC</strong></li>
+            <li>Under <strong>Principals</strong>, click <strong>OpenAI_Principal</strong></li>
+            <li>Scroll to <strong>Permission Set Mappings</strong> → click <strong>New</strong></li>
+            <li>Select your new permission set (e.g. <em>BCS Callout Access</em>) → click <strong>Save</strong></li>
+            <li>Assign this new permission set to all users who will use the scanner</li>
+          </ol>
+          <div class="callout callout-info">
+            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+            <span>
+              Alternatively, you can map a <strong>Profile</strong> instead of a permission set in step 6 above —
+              useful if all users of that profile should have callout access.
+            </span>
+          </div>
+
+          <p class="sub-heading">3b &nbsp;—&nbsp; Assign the <em>BCS User</em> Permission Set to Users</p>
+          <p class="sub-desc">
+            This grants access to the app, scanner tab, and Apex classes. It must be assigned to every user regardless of Step 3a.
+          </p>
+          <ol class="inst-list">
+            <li>Go to <strong>Setup → Permission Sets</strong></li>
+            <li>Click <strong>BCS User</strong></li>
+            <li>Click <strong>Manage Assignments → Add Assignments</strong></li>
+            <li>Select users and click <strong>Assign</strong></li>
+          </ol>
+
+          <div class="callout callout-error">
+            <lightning-icon icon-name="utility:error" size="x-small"></lightning-icon>
+            <span>
+              <strong>Both sub-steps are required for every user.</strong> Without Step 3a the AI callout fails with
+              "Named Credential not found". Without Step 3b users cannot access the scanner at all.
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="card">
+        <div class="card-header hdr-purple">
+          <div class="step-badge badge-purple">4</div>
+          <lightning-icon icon-name="utility:settings" size="small" alternative-text="Config" class="hdr-icon"></lightning-icon>
+          <span class="card-title">
+            Advanced Configuration
+            <span class="optional-pill">Optional</span>
+          </span>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            The app ships with sensible defaults. You can override the AI model, Named Credential name,
+            and callout timeout without a package upgrade.
+          </p>
+          <ol class="inst-list">
+            <li>Go to <strong>Setup</strong> → search <strong>Custom Metadata Types</strong></li>
+            <li>Click <strong>BCS Config</strong> → click <strong>Manage Records</strong></li>
+            <li>Click <strong>Edit</strong> next to <em>Default Config</em></li>
+            <li>Update any of the following fields and click <strong>Save</strong>:
+              <ul style="margin-top:6px">
+                <li><strong>Named Credential</strong> — API name of the installed Named Credential (default: <code>OpenAI_NC</code>)</li>
+                <li><strong>Model</strong> — OpenAI model name (default: <code>gpt-4.1-mini</code>)</li>
+                <li><strong>Timeout (ms)</strong> — callout timeout in milliseconds (default: <code>60000</code>)</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="callout callout-info">
+            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+            <span>Changes take effect immediately — no deployment or package upgrade required.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="card">
+        <div class="card-header hdr-purple">
+          <div class="step-badge badge-purple">5</div>
+          <lightning-icon icon-name="utility:world" size="small" alternative-text="Picklists" class="hdr-icon"></lightning-icon>
+          <span class="card-title">
+            State / Country Picklists
+            <span class="optional-pill">Optional</span>
+          </span>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            If your org uses State and Country picklists, the scanner automatically detects this
+            and shows dropdown selectors instead of free-text fields — preventing data-integrity errors.
+          </p>
+          <ol class="inst-list">
+            <li>Go to <strong>Setup</strong> → search <strong>State and Country</strong></li>
+            <li>Open <strong>State and Country / Territory Picklists</strong></li>
+            <li>Click <strong>Enable</strong> and follow the on-screen wizard</li>
+          </ol>
+          <div class="callout callout-info">
+            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+            <span>Skip this step if picklists are already enabled or if your org uses plain-text address fields.</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /steps-grid -->
+  </div><!-- /steps-wrap -->
+
+  <!-- ── You're Ready Banner ─────────────────────────── -->
+  <div class="ready-banner">
+    <div class="ready-icon-wrap">
+      <lightning-icon icon-name="utility:success" size="small" alternative-text="Ready"></lightning-icon>
+    </div>
+    <div class="ready-text">
+      <strong>All done?</strong> Click the <strong>Scan 2 CRM AI</strong> tab in the navigation bar
+      to start uploading and scanning business cards instantly.
+    </div>
+  </div>
+
+
+</template>

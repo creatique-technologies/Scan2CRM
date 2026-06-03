@@ -1,0 +1,257 @@
+<template>
+  <lightning-card title="Business Card Scanner">
+
+    <div class="slds-p-around_medium">
+
+      <!-- ── Upload row: Front | Back side by side ── -->
+      <div class="uploadRow">
+
+        <div class="uploadCol">
+          <lightning-input
+            type="file"
+            label="Front of Card"
+            accept="image/*"
+            onchange={handleFrontChange}>
+          </lightning-input>
+          <template if:true={frontThumbUrl}>
+            <div class="previewBlock slds-m-top_x-small">
+              <img class="cardThumb" src={frontThumbUrl} alt="Front thumbnail" onclick={openFrontPreview}/>
+              <div class="previewText">Click image to preview</div>
+            </div>
+          </template>
+        </div>
+
+        <div class="uploadCol">
+          <lightning-input
+            type="file"
+            label="Back of Card"
+            accept="image/*"
+            onchange={handleBackChange}>
+          </lightning-input>
+          <template if:true={backThumbUrl}>
+            <div class="previewBlock slds-m-top_x-small">
+              <img class="cardThumb" src={backThumbUrl} alt="Back thumbnail" onclick={openBackPreview}/>
+              <div class="previewText">Click image to preview</div>
+            </div>
+          </template>
+        </div>
+
+      </div><!-- /uploadRow -->
+
+      <!-- ── Freemium usage banner ── -->
+      <template if:true={showUsageBanner}>
+        <template if:true={isLimitReached}>
+          <div class="upgradeCard">
+            <div class="upgradeCard__header">
+              <lightning-icon icon-name="utility:lock" size="small"></lightning-icon>
+              <span class="upgradeCard__title">Free Scan Limit Reached</span>
+            </div>
+            <p class="upgradeCard__body">
+              You have used all <strong>{scanLimit}</strong> free scans.
+              Upgrade to unlock unlimited business card scanning for your organisation.
+            </p>
+            <div class="upgradeCard__contact">
+              <div class="upgradeCard__contactRow">
+                <lightning-icon icon-name="utility:email" size="x-small"></lightning-icon>
+                <a href="mailto:sales@creatiquetech.com" class="upgradeCard__contactLink">sales@creatiquetech.com</a>
+              </div>
+              <div class="upgradeCard__contactRow">
+                <lightning-icon icon-name="utility:world" size="x-small"></lightning-icon>
+                <a href="http://www.creatiquetech.com/" target="_blank" class="upgradeCard__contactLink">www.creatiquetech.com</a>
+              </div>
+            </div>
+          </div>
+        </template>
+        <template if:false={isLimitReached}>
+          <div class={quotaBannerClass}>
+            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+            <span><strong>{scansRemaining}</strong> of {scanLimit} free scans remaining.</span>
+            <template if:true={usageWarning}>
+              <span class="quotaUpgrade">Running low — contact us to upgrade.</span>
+            </template>
+          </div>
+        </template>
+      </template>
+
+      <!-- ── Process / Reset buttons ── -->
+      <div class="processRow slds-m-top_medium">
+        <lightning-button
+          variant="brand"
+          label="Process with AI"
+          onclick={confirmAndProcess}
+          disabled={processDisabled}>
+        </lightning-button>
+        <template if:true={hasUpload}>
+          <lightning-button
+            variant="neutral"
+            label="Reset"
+            icon-name="utility:refresh"
+            onclick={handleReset}>
+          </lightning-button>
+        </template>
+      </div>
+
+      <!-- ── Processing spinner ── -->
+      <template if:true={isProcessing}>
+        <div class="slds-m-top_medium slds-align_absolute-center">
+          <lightning-spinner alternative-text="Processing"></lightning-spinner>
+        </div>
+      </template>
+
+      <!-- ── Extracted fields ── -->
+      <template if:true={dto}>
+        <div class="slds-m-top_large">
+          <div class="slds-text-title_caps slds-m-bottom_small">Extracted Details</div>
+
+          <div class="fieldsGrid">
+            <lightning-input label="First Name"   value={dto.firstName}  onchange={onField}></lightning-input>
+            <lightning-input label="Last Name"    value={dto.lastName}   onchange={onField}></lightning-input>
+            <lightning-input label="Company"      value={dto.company}    onchange={onField}></lightning-input>
+            <lightning-input label="Title"        value={dto.title}      onchange={onField}></lightning-input>
+
+            <!-- ── Account lookup (for Save as Contact) ── -->
+            <div class="fieldFull accountLookup">
+              <div class="accountLookupLabel">Account <span class="accountLookupHint">(for Save as Contact)</span></div>
+
+              <!-- Selected pill -->
+              <template if:true={selectedAccountId}>
+                <div class="accountPill">
+                  <lightning-icon icon-name="standard:account" size="x-small"></lightning-icon>
+                  <span class="accountPillName">{selectedAccountName}</span>
+                  <button class="accountPillClear" onclick={handleAccountClear} title="Remove account">&#x2715;</button>
+                </div>
+              </template>
+
+              <!-- Search input + dropdown (shown when nothing selected) -->
+              <template if:false={selectedAccountId}>
+                <div class="accountLookupInputWrap">
+                  <input
+                    type="text"
+                    class="accountSearchInput"
+                    placeholder="Type company name to search accounts…"
+                    value={accountSearchTerm}
+                    oninput={handleAccountSearch}
+                    onfocus={handleAccountFocus}
+                    onblur={handleAccountBlur}
+                  />
+                  <template if:true={isSearchingAccount}>
+                    <div class="accountSpinnerInline">
+                      <lightning-spinner size="x-small" alternative-text="Searching"></lightning-spinner>
+                    </div>
+                  </template>
+                </div>
+
+                <template if:true={accountDropdownOpen}>
+                  <div class="accountDropdown">
+                    <template for:each={accountOptions} for:item="opt">
+                      <div
+                        key={opt.value}
+                        class="accountDropdownItem"
+                        data-id={opt.value}
+                        data-name={opt.label}
+                        onmousedown={handleAccountOptionMouseDown}>
+                        <lightning-icon icon-name="standard:account" size="x-small"></lightning-icon>
+                        <span>{opt.label}</span>
+                      </div>
+                    </template>
+                    <template if:true={noAccountResults}>
+                      <div class="accountDropdownEmpty">No accounts found</div>
+                    </template>
+                  </div>
+                </template>
+              </template>
+            </div>
+
+            <!-- ── Lead Record Type ── -->
+            <template if:true={leadRecordTypeOptions.length}>
+              <lightning-combobox
+                label="Record Type"
+                value={selectedRecordTypeId}
+                options={leadRecordTypeOptions}
+                placeholder="Select Record Type"
+                onchange={handleRecordTypeChange}>
+              </lightning-combobox>
+            </template>
+
+            <lightning-input label="Email"        value={dto.email}      onchange={onField}></lightning-input>
+            <lightning-input label="Phone"        value={dto.phone}      onchange={onField}></lightning-input>
+            <lightning-input label="Mobile"       value={dto.mobile}     onchange={onField}></lightning-input>
+            <lightning-input label="Fax"          value={dto.fax}        onchange={onField}></lightning-input>
+            <lightning-input class="fieldFull" label="Website" value={dto.website} onchange={onField}></lightning-input>
+            <lightning-input class="fieldFull" label="Address" value={dto.street}  onchange={onField}></lightning-input>
+            <lightning-input label="City"         value={dto.city}       onchange={onField}></lightning-input>
+            <lightning-input label="ZIP/PIN Code" value={dto.postalCode} onchange={onField}></lightning-input>
+
+            <!-- State: combobox when picklist enabled, text input otherwise -->
+            <template if:true={picklistEnabled}>
+              <lightning-combobox
+                label="State / Province"
+                value={dto.stateCode}
+                options={stateOptions}
+                placeholder="Select State"
+                dropdown-alignment="auto"
+                onchange={handleStateChange}>
+              </lightning-combobox>
+            </template>
+            <template if:false={picklistEnabled}>
+              <lightning-input label="State" value={dto.state} onchange={onField}></lightning-input>
+            </template>
+
+            <!-- Country: combobox when picklist enabled, text input otherwise -->
+            <template if:true={picklistEnabled}>
+              <lightning-combobox
+                label="Country"
+                value={dto.countryCode}
+                options={countryOptions}
+                placeholder="Select Country"
+                dropdown-alignment="auto"
+                onchange={handleCountryChange}>
+              </lightning-combobox>
+            </template>
+            <template if:false={picklistEnabled}>
+              <lightning-input label="Country" value={dto.country} onchange={onField}></lightning-input>
+            </template>
+          </div>
+
+          <!-- ── Additional phone numbers found on the card ── -->
+          <template if:true={hasExtraPhones}>
+            <div class="extraPhonesSection slds-m-top_small">
+              <div class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">
+                Additional numbers found — assign each to a field or skip:
+              </div>
+              <template for:each={extraPhones} for:item="ep">
+                <div key={ep.id} class="extraPhoneRow">
+                  <span class="extraPhoneNum">{ep.number}</span>
+                  <lightning-combobox
+                    variant="label-hidden"
+                    data-idx={ep.id}
+                    value={ep.assignTo}
+                    options={phoneAssignOptions}
+                    placeholder="Assign to..."
+                    onchange={handleExtraPhoneAssign}>
+                  </lightning-combobox>
+                </div>
+              </template>
+            </div>
+          </template>
+
+          <!-- ── Save buttons ── -->
+          <div class="saveRow">
+            <lightning-button
+              label="Save as Lead"
+              onclick={saveAsLead}>
+            </lightning-button>
+            <lightning-button
+              variant="brand"
+              label="Save as Contact"
+              onclick={saveAsContact}>
+            </lightning-button>
+          </div>
+
+        </div>
+      </template>
+
+    </div>
+
+  </lightning-card>
+</template>

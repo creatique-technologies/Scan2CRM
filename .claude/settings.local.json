@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"c:\\\\ABCS\\\\ABCS\\\\force-app\\\\main\\\\default\"\" 2>/dev/null | grep -E \"namedCredentials)",
+      "Bash(externalCredentials)",
+      "Bash(permissionSets)",
+      "Bash(profiles)",
+      "Bash(customMetadata \")",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:developer.salesforce.com)",
+      "WebFetch(domain:blog.beyondthecloud.dev)",
+      "WebFetch(domain:jetbi.com)",
+      "WebFetch(domain:www.concret.io)"
+    ]
+  }
+}
