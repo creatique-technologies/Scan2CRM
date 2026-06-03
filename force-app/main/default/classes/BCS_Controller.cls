@@ -12,7 +12,7 @@ public with sharing class BCS_Controller {
         Integer used      = (Integer) FeatureManagement.checkPackageIntegerValue('ScansUsed');
         Integer scanLimit = (Integer) FeatureManagement.checkPackageIntegerValue('ScanLimit');
         if (used      == null) used      = 0;
-        if (scanLimit == null) scanLimit = 10;
+        if (scanLimit == null) scanLimit = -1;
         return new Map<String, Integer>{ 'used' => used, 'limit' => scanLimit };
     }
 
@@ -23,7 +23,7 @@ public with sharing class BCS_Controller {
         Integer scansUsed = (Integer) FeatureManagement.checkPackageIntegerValue('ScansUsed');
         Integer scanLimit = (Integer) FeatureManagement.checkPackageIntegerValue('ScanLimit');
         if (scansUsed == null) scansUsed = 0;
-        if (scanLimit == null) scanLimit = 10;
+        if (scanLimit == null) scanLimit = -1;
         // scanLimit <= 0 means unlimited (premium org)
         if (scanLimit > 0 && scansUsed >= scanLimit) {
             throw new AuraHandledException(

@@ -47,7 +47,7 @@ export default class BusinessCardScanner extends NavigationMixin(LightningElemen
 
   // ---------- Freemium quota ----------
   @track scanUsed  = 0;
-  @track scanLimit = 10;  // default; overwritten on load
+  @track scanLimit = -1;  // -1 = unlimited; overwritten on load
 
   // ---------- Lead Record Types ----------
   @track leadRecordTypeOptions = [];
